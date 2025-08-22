@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizar Tarefas</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<!--<link rel="stylesheet" href="static/css/style.css"> -->
+</head>
+<body>
+    <h1>Tarefas</h1>
+
+    <a href="/add-task">Nova Tarefa</a>
+    <a href="/index">Página inicial</a>
+    <ul id="taskList"></ul>
+
+    <script>
+        const apiUrl = 'http://localhost:8080/tasks';
+
+        async function fetchTasks() {
+            const res = await fetch(apiUrl);
+            const tasks = await res.json();
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="${task.completed ? 'completed' : ''}">
+                        <strong>${task.title}</strong> - ${task.description}
+                    </span>
+                    <span>
+                        <button onclick="toggleComplete(${task.id}, ${task.completed})">
+                            ${task.completed ? 'Desmarcar' : 'Concluir'}
+                        </button>
+                        <button onclick="deleteTask(${task.id})">Deletar</button>
+                    </span>
+                `;
+                taskList.appendChild(li);
+            });
+        }
+
+        async function toggleComplete(id, completed) {
+            // Pega a tarefa atual
+            const resTask = await fetch(`${apiUrl}/${id}`);
+            const task = await resTask.json();
+
+            // Atualiza apenas o completed
+            await fetch(`${apiUrl}/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    title: task.title,
+                    description: task.description,
+                    completed: !completed
+                })
+            });
+
+            fetchTasks();
+        }
+
+        async function deleteTask(id) {
+            await fetch(`${apiUrl}/${id}`, { method: 'DELETE' });
+            fetchTasks();
+        }
+
+        fetchTasks();
+    </script>
+</body>
+</html>

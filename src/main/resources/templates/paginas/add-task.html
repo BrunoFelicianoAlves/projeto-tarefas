@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Tarefa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+	<!--<link rel="stylesheet" href="../static/css/style.css"> -->
+</head>
+<body>
+    <h1>Adicionar Tarefa</h1>
+    <input type="text" id="title" placeholder="Título">
+    <input type="text" id="description" placeholder="Descrição">
+    <button onclick="createTask()">Adicionar</button>
+    <a href="/view-tasks">Ver Tarefas</a>
+    <a href="/index">Página inicial</a>
+    
+
+    <script>
+        const apiUrl = 'http://localhost:8080/tasks';
+
+        async function createTask() {
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+
+            if (!title) {
+                alert('Título é obrigatório!');
+                return;
+            }
+
+            await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, description, completed: false })
+            });
+
+            //alert('Tarefa adicionada com sucesso!');
+            document.getElementById('title').value = '';
+            document.getElementById('description').value = '';
+        }
+    </script>
+</body>
+</html>

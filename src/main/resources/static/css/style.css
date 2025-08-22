@@ -1,0 +1,45 @@
+body {
+	font-family: Arial, sans-serif;
+	margin: 2rem;
+}
+
+h1 {
+	color: #333;
+}
+
+ul {
+	list-style: none;
+	padding: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+li span:first-child {
+	padding: 10px;
+    flex: 1;
+    word-break: break-word;
+    margin-right: 10px;
+}
+
+li span:last-child button {
+    margin-left: 5px;
+}
+
+.completed {
+	text-decoration: line-through;
+	color: gray;
+/* 	color: green; */
+}
+
+button {
+	margin-left: 0.5rem;
+}
+
+a {
+	display: inline-block;
+	margin-top: 1rem;
+}
